@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可视化编辑器 · 功能演示</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Microsoft YaHei",sans-serif; background:#f4f6fb; color:#1f2329; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:96px 24px 60px; }
+  .slide {
+    position:relative; border-radius:18px; overflow:hidden; margin-bottom:26px;
+    background:#fff; min-height:300px; padding:32px 36px;
+    box-shadow:0 6px 24px rgba(20,40,90,.08); border:1px solid #e8ebf2;
+  }
+  .kicker { color:#2f6bff; font-size:13px; letter-spacing:2px; margin-bottom:10px; font-weight:600; }
+  h1 { font-size:38px; line-height:1.25; margin-bottom:12px; color:#16203a; }
+  h1 .hl { color:#2f6bff; }
+  .sub { color:#6b7385; font-size:16px; max-width:620px; margin-bottom:20px; }
+  .badge { display:inline-block; background:linear-gradient(90deg,#ff6b6b,#ff4d4f);
+    padding:8px 20px; border-radius:30px; font-size:18px; font-weight:700; color:#fff; }
+
+  .hero-img { width:200px; height:200px; object-fit:cover; border-radius:16px;
+    box-shadow:0 12px 32px rgba(47,107,255,.28); display:block; margin:12px 0; background:#e8eeff; }
+
+  /* 图表：柱子用 data-wb-bar 标记 */
+  .chart { display:flex; align-items:flex-end; gap:22px; height:190px; padding:10px 0 0;
+    border-bottom:1px solid #d9dee8; margin-top:12px; }
+  .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bar { width:100%; max-width:56px; background:linear-gradient(180deg,#7aa2ff,#2f6bff);
+    border-radius:8px 8px 0 0; min-height:2px; }
+  .bar-label { margin-top:10px; font-size:13px; color:#6b7385; }
+  .bar-value { font-size:12px; color:#2f6bff; margin-bottom:4px; }
+
+  /* 连线演示的四个节点 */
+  .flow { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; }
+  .node {
+    flex:1; min-height:88px; background:linear-gradient(135deg,#eef3ff,#dfe9ff);
+    border:1px solid #c9d8ff; border-radius:14px; padding:16px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    font-weight:600; color:#2746a8; font-size:15px;
+  }
+  .node small { display:block; font-weight:400; color:#7c8bab; font-size:12px; margin-top:4px; }
+
+  .tip { max-width:960px; margin:6px auto 40px; color:#9aa2b4; font-size:12px; text-align:center; }
+</style>
+
+</head>
+<body class="wb-editing">
+<div class="wrap">
+
+  <section class="slide" id="slide-1">
+    <div class="kicker">DEMO 01 · 文字 / 字体 / 图片</div>
+    <h1>新一代<span class="hl">LHY</span> 智能耳机</h1>
+    <p class="sub">双击下面的文字即可修改；单击文字后，用顶部的字体面板改字号、颜色、加粗、对齐。</p>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=440&amp;q=80" alt="耳机产品图">
+    <div class="badge">¥ 1,899 起</div>
+  </section>
+
+  <section class="slide" id="slide-2">
+    <div class="kicker">DEMO 02 · 改图表数据</div>
+    <h1 style="font-size:28px">销量一路走高</h1>
+    <p class="sub">右键图表 → 编辑图表数据，改数值后柱子会按比例重绘。</p>
+    <div class="chart" id="sales-chart">
+      <div class="bar-col">
+        <div class="bar-value" data-wb-bar-value="">12</div>
+        <div class="bar" data-wb-bar="" data-wb-bar-height="" data-wb-value="12" style="height:20%"></div>
+        <div class="bar-label" data-wb-bar-label="">一月</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value" data-wb-bar-value="">28</div>
+        <div class="bar" data-wb-bar="" data-wb-bar-height="" data-wb-value="28" style="height:47%"></div>
+        <div class="bar-label" data-wb-bar-label="">二月</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value" data-wb-bar-value="">45</div>
+        <div class="bar" data-wb-bar="" data-wb-bar-height="" data-wb-value="45" style="height:75%"></div>
+        <div class="bar-label" data-wb-bar-label="">三月</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value" data-wb-bar-value="">60</div>
+        <div class="bar" data-wb-bar="" data-wb-bar-height="" data-wb-value="60" style="height:100%"></div>
+        <div class="bar-label" data-wb-bar-label="">四月</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-3">
+    <div class="kicker">DEMO 03 · 控件连线</div>
+    <h1 style="font-size:28px">把流程节点连起来</h1>
+    <p class="sub">点顶部「🔗 连线」，先点起点节点，再点终点节点，即可画出箭头连线。拖动节点时连线会跟随。</p>
+    <div class="flow">
+      <div class="node">需求<small>收集需求</small></div>
+      <div class="node">设计<small>原型设计</small></div>
+      <div class="node">开发<small>编码实现</small></div>
+      <div class="node">发布<small>上线交付</small></div>
+    </div>
+  </section>
+
+</div>
+<p class="tip">本页为可视化编辑器功能演示 · 所有修改点右上角「保存」后写回原文件</p>
+
+
+
+
+</body></html>

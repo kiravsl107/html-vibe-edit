@@ -1,0 +1,6 @@
+.workbuddy/
+*.wb-backup
+*.pre-fix-backup
+.DS_Store
+node_modules/
+*.log

@@ -1,0 +1,201 @@
+/* HTML 可视化编辑器 - 样式（全部作用域在 .wb-editor 下，避免污染原页面） */
+:root {
+  --wb-accent: #ff4d4f;
+  --wb-accent-soft: rgba(255, 77, 79, .12);
+  --wb-blue: #2f6bff;
+  --wb-dark: #1f2329;
+}
+
+/* 编辑模式下的全局光标 */
+body.wb-editing { cursor: default; }
+body.wb-editing *:not(.wb-editor *):hover { cursor: crosshair; }
+body.wb-connect-mode, body.wb-connect-mode *:not(.wb-editor *) { cursor: cell !important; }
+body.wb-dragging, body.wb-dragging * { cursor: grabbing !important; user-select: none !important; }
+
+/* 悬停/选中描边（用 outline，不改变布局） */
+.wb-hover-outline { outline: 2px dashed var(--wb-blue) !important; outline-offset: 1px !important; }
+.wb-selected-outline { outline: 2px solid var(--wb-accent) !important; outline-offset: 1px !important; }
+.wb-connect-from { outline: 3px dashed #ff8c00 !important; outline-offset: 2px !important; }
+
+/* 可编辑文字态 */
+[contenteditable="true"].wb-editing-text {
+  outline: 2px solid var(--wb-accent) !important;
+  background: rgba(255, 223, 37, .28) !important;
+  color: #000 !important;
+  cursor: text !important;
+  min-width: 1em;
+}
+
+/* ---------- 顶部工具条 ---------- */
+.wb-editor { position: fixed; z-index: 2147483647; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; color: #fff; user-select: none; }
+.wb-toolbar {
+  top: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 3px;
+  background: rgba(31, 35, 41, .94); backdrop-filter: blur(8px);
+  padding: 7px 10px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.28);
+  white-space: nowrap; max-width: calc(100vw - 24px); overflow-x: auto;
+}
+.wb-toolbar button, .wb-toolbar .wb-label {
+  background: transparent; border: 0; color: #e8eaed; cursor: pointer;
+  padding: 6px 10px; border-radius: 7px; font-size: 13px; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+}
+.wb-toolbar button:hover { background: rgba(255,255,255,.13); }
+.wb-toolbar button.wb-on { background: var(--wb-accent); color: #fff; }
+.wb-toolbar button.wb-save { background: var(--wb-accent); color: #fff; font-weight: 600; }
+.wb-toolbar button.wb-save:hover { background: #e04345; }
+.wb-toolbar .wb-sep { width: 1px; height: 20px; background: rgba(255,255,255,.2); margin: 0 3px; flex: none; }
+.wb-toolbar .wb-file { max-width: 180px; overflow: hidden; text-overflow: ellipsis; color: #a8abb2; font-size: 12px; flex: none; }
+
+/* ---------- 选中框 + 平移/缩放手柄 ---------- */
+.wb-selbox {
+  pointer-events: none; /* 框本身穿透，只有手柄接收事件 */
+  border: 1px solid rgba(255,77,79,.55);
+  box-sizing: border-box;
+}
+.wb-selbox-move {
+  position: absolute; left: 50%; top: -25px; transform: translateX(-50%);
+  width: 46px; height: 20px; border-radius: 6px;
+  background: var(--wb-accent); color: #fff; font-size: 11px; text-align: center; line-height: 20px;
+  cursor: grab; pointer-events: auto;
+}
+.wb-selbox-move::before { content: '⠿ 移动'; }
+.wb-selbox-move:active { cursor: grabbing; }
+.wb-handle {
+  position: absolute; width: 10px; height: 10px; background: #fff;
+  border: 2px solid var(--wb-accent); border-radius: 2px; pointer-events: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.wb-h-nw { left: -5px; top: -5px; cursor: nwse-resize; }
+.wb-h-n  { left: calc(50% - 5px); top: -5px; cursor: ns-resize; }
+.wb-h-ne { right: -5px; top: -5px; cursor: nesw-resize; }
+.wb-h-e  { right: -5px; top: calc(50% - 5px); cursor: ew-resize; }
+.wb-h-se { right: -5px; bottom: -5px; cursor: nwse-resize; }
+.wb-h-s  { left: calc(50% - 5px); bottom: -5px; cursor: ns-resize; }
+.wb-h-sw { left: -5px; bottom: -5px; cursor: nesw-resize; }
+.wb-h-w  { left: -5px; top: calc(50% - 5px); cursor: ew-resize; }
+
+/* ---------- 字体 / 样式属性面板 ---------- */
+.wb-stylepanel {
+  top: 58px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  background: #fff; color: var(--wb-dark); border-radius: 10px;
+  padding: 7px 10px; box-shadow: 0 6px 24px rgba(0,0,0,.22);
+  border: 1px solid rgba(0,0,0,.08); max-width: calc(100vw - 24px); overflow-x: auto;
+}
+.wb-sp-label { font-size: 12px; color: #8a8f99; white-space: nowrap; padding-right: 4px; border-right: 1px solid #e5e6eb; }
+.wb-sp-i { font-size: 12px; color: #8a8f99; white-space: nowrap; }
+.wb-stylepanel input[type=number] {
+  width: 58px; padding: 4px 6px; border: 1px solid #dcdfe6; border-radius: 6px; font-size: 12px; font-family: inherit;
+}
+.wb-stylepanel input[type=color] {
+  width: 30px; height: 26px; padding: 1px; border: 1px solid #dcdfe6; border-radius: 6px; background: #fff; cursor: pointer;
+}
+.wb-stylepanel select {
+  padding: 4px 6px; border: 1px solid #dcdfe6; border-radius: 6px; font-size: 12px; font-family: inherit; max-width: 110px;
+}
+.wb-sty-btn {
+  padding: 4px 8px; border: 1px solid #dcdfe6; border-radius: 6px; background: #fff; cursor: pointer;
+  font-size: 12px; font-family: inherit; color: var(--wb-dark); white-space: nowrap;
+}
+.wb-sty-btn:hover { background: #f2f3f5; }
+.wb-sty-btn.wb-active { background: var(--wb-blue); color: #fff; border-color: var(--wb-blue); }
+.wb-sp-sep { width: 1px; height: 18px; background: #e5e6eb; flex: none; }
+
+/* ---------- 选中元素浮动操作条 ---------- */
+.wb-nodebar {
+  position: fixed; z-index: 2147483647;
+  background: var(--wb-dark); color: #fff; border-radius: 9px;
+  padding: 4px; display: flex; gap: 2px; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+  user-select: none; font-family: inherit; max-width: calc(100vw - 16px); overflow-x: auto;
+}
+.wb-nodebar button {
+  background: transparent; border: 0; color: #e8eaed; cursor: pointer;
+  padding: 5px 8px; border-radius: 6px; font-size: 12px; font-family: inherit; white-space: nowrap;
+}
+.wb-nodebar button:hover { background: rgba(255,255,255,.14); }
+.wb-nodebar button.wb-danger:hover { background: var(--wb-accent); }
+.wb-tag {
+  padding: 4px 8px; color: #ffd666; font-size: 11px; font-family: monospace;
+  max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- 连线层 ---------- */
+#wb-conn-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2147483000; }
+.wb-conn-path { pointer-events: stroke; cursor: pointer; }
+
+/* ---------- 右键菜单 ---------- */
+.wb-menu {
+  position: fixed; z-index: 2147483647; min-width: 190px;
+  background: #fff; color: var(--wb-dark); border-radius: 10px;
+  box-shadow: 0 10px 36px rgba(0,0,0,.22); padding: 6px;
+  font-family: -apple-system, "Microsoft YaHei", sans-serif; user-select: none;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.wb-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 7px; cursor: pointer; font-size: 13px;
+}
+.wb-menu-item:hover { background: #f2f3f5; }
+.wb-menu-item.wb-danger { color: #e04345; }
+.wb-menu-item .wb-mi-icon { width: 18px; text-align: center; font-size: 14px; }
+.wb-menu-sep { height: 1px; background: #eee; margin: 5px 4px; }
+
+/* ---------- 模态弹窗 ---------- */
+.wb-modal-mask {
+  position: fixed; inset: 0; z-index: 2147483647;
+  background: rgba(0,0,0,.42); display: flex; align-items: center; justify-content: center;
+  font-family: -apple-system, "Microsoft YaHei", sans-serif;
+}
+.wb-modal {
+  background: #fff; border-radius: 14px; width: min(520px, 92vw);
+  padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.3); color: var(--wb-dark);
+}
+.wb-modal h3 { margin: 0 0 14px; font-size: 17px; }
+.wb-modal label { display: block; font-size: 12px; color: #8a8f99; margin: 12px 0 5px; }
+.wb-modal input[type=text], .wb-modal textarea, .wb-modal select {
+  width: 100%; box-sizing: border-box; padding: 9px 11px;
+  border: 1px solid #dcdfe6; border-radius: 8px; font-size: 13px; font-family: inherit;
+  outline: none; color: var(--wb-dark);
+}
+.wb-modal input[type=text]:focus, .wb-modal textarea:focus { border-color: var(--wb-blue); }
+.wb-modal textarea { resize: vertical; min-height: 120px; }
+.wb-modal .wb-row { display: flex; gap: 10px; }
+.wb-modal .wb-row > * { flex: 1; }
+.wb-modal .wb-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.wb-modal .wb-btn {
+  padding: 8px 18px; border-radius: 8px; border: 1px solid #dcdfe6;
+  background: #fff; cursor: pointer; font-size: 13px; font-family: inherit; color: var(--wb-dark);
+}
+.wb-modal .wb-btn.wb-primary { background: var(--wb-blue); color: #fff; border-color: var(--wb-blue); }
+.wb-modal .wb-hint { font-size: 12px; color: #9aa0a6; margin-top: 6px; }
+
+/* 图表数据编辑表格 */
+.wb-chart-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.wb-chart-table th, .wb-chart-table td { border: 1px solid #e5e6eb; padding: 5px 7px; font-size: 12px; text-align: left; }
+.wb-chart-table th { background: #f7f8fa; }
+.wb-chart-table input { width: 100%; border: 1px solid #dcdfe6; border-radius: 5px; padding: 4px 6px; font-size: 12px; }
+.wb-chart-table .wb-del { cursor: pointer; color: #e04345; text-align: center; width: 28px; }
+
+/* ---------- 提示 Toast ---------- */
+.wb-toast {
+  position: fixed; z-index: 2147483647; bottom: 26px; left: 50%; transform: translateX(-50%);
+  background: rgba(31,35,41,.94); color: #fff; padding: 10px 20px; border-radius: 10px;
+  font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  animation: wb-toast-in .2s ease;
+}
+@keyframes wb-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- 帮助卡片 ---------- */
+.wb-help {
+  position: fixed; z-index: 2147483647; right: 14px; bottom: 14px;
+  background: rgba(255,255,255,.97); color: var(--wb-dark); border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 14px 16px; width: 264px;
+  font-family: -apple-system, "Microsoft YaHei", sans-serif; font-size: 12px; line-height: 1.9;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.wb-help h4 { margin: 0 0 8px; font-size: 13px; }
+.wb-help .wb-k { display: inline-block; background: #f0f1f3; border: 1px solid #e0e2e6; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-family: monospace; font-size: 11px; }
+.wb-help .wb-close { position: absolute; top: 8px; right: 10px; cursor: pointer; color: #999; }
+.wb-help.collapsed { width: auto; padding: 8px 12px; cursor: pointer; }
+.wb-help.collapsed .wb-body { display: none; }
